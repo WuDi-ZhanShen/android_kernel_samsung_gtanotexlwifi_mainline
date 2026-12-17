@@ -1480,7 +1480,7 @@
 				compatible = "st,lis2hh12";
 				reg = <0x1d>;
 				vddio-supply = <0x6a>;
-				mount-matrix = "1\00\00\00\01\00\00\00\0-1";
+				mount-matrix = "1", "0", "0", "0", "1", "0", "0", "0", "-1";
 			};
 
 			light-sensor@10 {
