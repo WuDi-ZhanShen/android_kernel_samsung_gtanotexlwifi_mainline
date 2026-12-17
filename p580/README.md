@@ -47,3 +47,7 @@ After `bash p580/build.sh`, use the same OUT and toolchain with `bash p580/andro
 For the Android dev107 configuration, put these files in the ramdisk in place of the matching in-tree modules; do not load both versions. If using a modules tree, replace the files before running depmod for the exact kernel release. Handle module signing according to your ROM policy. The script does not install modules, change the base kernel or supply firmware. It is optional for Recovery.
 
 Both rebuilt modules have the same vermagic and code sections as the ones packaged for Android dev107. The module files matched after excluding BTF metadata and the GNU build ID. The development DT and voltage tables are only tested on one 16 GB rev02 unit, not other revisions or chip bins.
+
+## dev108 power integration
+
+See [the optional per-chip ASV loader helper](loader/) for pre-kernel voltage selection. The battery module reports health from valid temperature/voltage measurements, uses the vendor hot/cold hysteresis thresholds and refreshes after resume. On battery the regular sampling interval is five seconds; external power retains two seconds. This monitor does not program the charger or change any current or voltage limits. The Android parent process also stops polling once startup pipes close. System suspend-to-idle and CPU core power-down are distinct: the latter remains disabled because of reported load lockups in the Exynos7870 DTS.

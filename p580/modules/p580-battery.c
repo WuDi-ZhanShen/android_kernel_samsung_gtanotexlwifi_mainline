@@ -9,7 +9,7 @@
 #include <linux/workqueue.h>
 
 struct p580_sample {
-	int uv, ua, capacity, temp, status, usb, ac;
+	int uv, ua, capacity, temp, status, usb, ac, health;
 	bool valid, voltage_valid, temp_valid;
 };
 
@@ -65,6 +65,23 @@ static void refresh(struct p580_battery *chip)
 	s.usb = !s.ac && (extcon_get_state(chip->muic, EXTCON_CHG_USB_SDP) > 0 ||
 			extcon_get_state(chip->muic, EXTCON_CHG_USB_CDP) > 0 ||
 			extcon_get_state(chip->muic, EXTCON_USB) > 0);
+	/* P580 stock temperature thresholds, in tenths of a degree C.
+	 * Report measured conditions, never raise charge current or change CV.
+	 */
+	mutex_lock(&chip->lock);
+	old = chip->sample;
+	mutex_unlock(&chip->lock);
+	s.health = POWER_SUPPLY_HEALTH_UNKNOWN;
+	if (s.temp_valid && s.valid) {
+		if (s.uv > 4350000)
+			s.health = POWER_SUPPLY_HEALTH_OVERVOLTAGE;
+		else if (s.temp >= 500 || (old.health == POWER_SUPPLY_HEALTH_OVERHEAT && s.temp > 450))
+			s.health = POWER_SUPPLY_HEALTH_OVERHEAT;
+		else if (s.temp <= 0 || (old.health == POWER_SUPPLY_HEALTH_COLD && s.temp < 50))
+			s.health = POWER_SUPPLY_HEALTH_COLD;
+		else
+			s.health = POWER_SUPPLY_HEALTH_GOOD;
+	}
 	s.status = POWER_SUPPLY_STATUS_UNKNOWN;
 	if (s.valid) {
 		if (!s.ac && !s.usb)
@@ -82,7 +99,7 @@ static void refresh(struct p580_battery *chip)
 	mutex_unlock(&chip->lock);
 
 	if (chip->battery && (old.valid != s.valid || old.voltage_valid != s.voltage_valid || old.capacity != s.capacity ||
-	    old.status != s.status || old.temp_valid != s.temp_valid ||
+	    old.status != s.status || old.health != s.health || old.temp_valid != s.temp_valid ||
 	    abs(old.temp - s.temp) >= 10))
 		power_supply_changed(chip->battery);
 	if (chip->usb && old.usb != s.usb)
@@ -104,6 +121,9 @@ static int get_property(struct power_supply *psy, enum power_supply_property p,
 	switch (p) {
 	case POWER_SUPPLY_PROP_ONLINE:
 		value->intval = psy->desc->type == POWER_SUPPLY_TYPE_USB ? s.usb : s.ac;
+		return 0;
+	case POWER_SUPPLY_PROP_HEALTH:
+		value->intval = s.health;
 		return 0;
 	case POWER_SUPPLY_PROP_PRESENT:
 		value->intval = s.valid;
@@ -137,7 +157,7 @@ static int get_property(struct power_supply *psy, enum power_supply_property p,
 }
 
 static const enum power_supply_property battery_props[] = {
-	POWER_SUPPLY_PROP_PRESENT, POWER_SUPPLY_PROP_STATUS,
+	POWER_SUPPLY_PROP_PRESENT, POWER_SUPPLY_PROP_STATUS, POWER_SUPPLY_PROP_HEALTH,
 	POWER_SUPPLY_PROP_CAPACITY, POWER_SUPPLY_PROP_VOLTAGE_NOW,
 	POWER_SUPPLY_PROP_CURRENT_NOW, POWER_SUPPLY_PROP_TEMP,
 	POWER_SUPPLY_PROP_TECHNOLOGY,
@@ -166,7 +186,10 @@ static void poll_battery(struct work_struct *work)
 					      struct p580_battery, work);
 
 	refresh(chip);
-	queue_delayed_work(system_freezable_power_efficient_wq, &chip->work, 2 * HZ);
+	/* The freezable queue does not schedule wake alarms. Sample less
+	 * frequently on battery, but refresh immediately after resume. */
+	queue_delayed_work(system_freezable_power_efficient_wq, &chip->work,
+		chip->sample.valid && !chip->sample.usb && !chip->sample.ac ? 5 * HZ : 2 * HZ);
 }
 
 static int p580_probe(struct i2c_client *client)
@@ -215,8 +238,17 @@ static const struct of_device_id p580_match[] = {
 };
 MODULE_DEVICE_TABLE(of, p580_match);
 
+static int p580_resume(struct device *dev)
+{
+	struct p580_battery *chip = dev_get_drvdata(dev);
+
+	mod_delayed_work(system_freezable_power_efficient_wq, &chip->work, 0);
+	return 0;
+}
+static DEFINE_SIMPLE_DEV_PM_OPS(p580_pm, NULL, p580_resume);
+
 static struct i2c_driver p580_driver = {
-	.driver = { .name = "p580-battery", .of_match_table = p580_match },
+	.driver = { .name = "p580-battery", .of_match_table = p580_match, .pm = pm_sleep_ptr(&p580_pm) },
 	.probe = p580_probe, .remove = p580_remove,
 };
 module_i2c_driver(p580_driver);
