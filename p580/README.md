@@ -51,3 +51,13 @@ Both rebuilt modules have the same vermagic and code sections as the ones packag
 ## dev108 power integration
 
 See [the optional per-chip ASV loader helper](loader/) for pre-kernel voltage selection. The battery module reports health from valid temperature/voltage measurements, uses the vendor hot/cold hysteresis thresholds and refreshes after resume. On battery the regular sampling interval is five seconds; external power retains two seconds. This monitor does not program the charger or change any current or voltage limits. The Android parent process also stops polling once startup pipes close. System suspend-to-idle and CPU core power-down are distinct: the latter remains disabled because of reported load lockups in the Exynos7870 DTS.
+
+## dev109 read-only charger status
+
+The external `p580-battery` module looks up the existing SM5703 MFD on the board by its shared `monitored-battery` phandle. It reads VBUS status, charger state and the programmed VBUS input limit. It does not claim the charger GPIO or interrupts, read interrupt latches, or change charge settings. Do not add the active `sm5703-charger` driver solely to get this telemetry. The programmed input limit (`input_current_limit` in µA on the online source) is **not** a negotiated port rating, a measurement of net battery current, or proof of thermal cut-off. An unavailable register read falls back to the previous gauge-based estimate. Temperature notifications now accumulate slow changes since the last notification.
+
+Run `python3 p580/modules/test_battery.py` at the kernel root on Linux with a host C compiler and ASan/UBSan. The test substitutes register samples, not physical hardware. It covers simultaneous charging and battery discharge under load, unplug, VBUS faults, completion, input limit bounds, polling fallback and battery temperature hysteresis.
+
+For suspend measurements, disconnect the USB data host. On this board an enabled USB ADB function holds `p580_usb_debug` to avoid losing the debug link during system suspend; disconnect or USB bus suspend releases it. The display being off does not establish system suspend. Compare Android elapsed and uptime deltas across an unplugged test. CPU power-down is still disabled.
+
+On one SM-P580 rev02 running dev109, a PC USB connection reported a 450000 µA programmed input limit. The battery gauge briefly showed negative net current under boot load and positive current after settling, while the charger reported charging. Wall adapters, charge completion and thermal faults have not been verified on hardware. The first boot following a BOOT-only OTA restarted once with a persisted checkpoint-commit failure; the subsequent Android boot completed. This is not a release build.

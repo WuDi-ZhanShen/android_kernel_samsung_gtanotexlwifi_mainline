@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // SM-P580 rev02. Read the existing fuel-gauge state and MUIC cable detection.
+#include <linux/bitfield.h>
 #include <linux/extcon.h>
+#include <linux/mfd/sm5703.h>
+#include <linux/of.h>
+#include <linux/regmap.h>
 #include <linux/i2c.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
@@ -9,7 +13,7 @@
 #include <linux/workqueue.h>
 
 struct p580_sample {
-	int uv, ua, capacity, temp, status, usb, ac, health;
+	int uv, ua, capacity, temp, status, usb, ac, health, input_limit_ua;
 	bool valid, voltage_valid, temp_valid;
 };
 
@@ -20,6 +24,7 @@ struct p580_battery {
 	struct delayed_work work;
 	struct mutex lock;
 	struct p580_sample sample;
+	int notified_temp;
 };
 
 static int decode(int raw, int mask, int scale)
@@ -29,11 +34,87 @@ static int decode(int raw, int mask, int scale)
 	return raw & BIT(15) ? -magnitude : magnitude;
 }
 
+/* Match the charger to the gauge by the shared battery phandle. Never
+ * bind the charger child: even a read-only platform driver may switch
+ * its default pinctrl state. Only the existing MFD owns the regmap.
+ */
+static struct i2c_client *find_pmic(struct device *dev)
+{
+	struct device_node *battery, *charger, *monitored, *parent;
+	struct i2c_client *pmic = NULL;
+
+	battery = of_parse_phandle(dev->of_node, "monitored-battery", 0);
+	if (!battery)
+		return NULL;
+	for_each_compatible_node(charger, NULL, "siliconmitus,sm5703-charger") {
+		if (!of_device_is_available(charger))
+			continue;
+		monitored = of_parse_phandle(charger, "monitored-battery", 0);
+		if (monitored == battery) {
+			parent = of_get_parent(charger);
+			if (of_device_is_compatible(parent, "siliconmitus,sm5703"))
+				pmic = of_find_i2c_device_by_node(parent);
+			of_node_put(parent);
+		}
+		of_node_put(monitored);
+		if (pmic) {
+			of_node_put(charger);
+			break;
+		}
+	}
+	of_node_put(battery);
+	return pmic;
+}
+
+/* Net battery current is not the charger state under display/CPU load.
+ * Never read the interrupt latches or write a register. The input limit
+ * is a programmed ceiling, not the current negotiated with the USB host.
+ */
+static int charger_state(unsigned int vbus, unsigned int chg,
+			 unsigned int limit, struct p580_sample *s)
+{
+	unsigned int field = FIELD_GET(SM5703_VBUSCNTL_VBUSLIMIT, limit);
+
+	if (!(vbus & SM5703_STATUS5_VBUSOK) ||
+	    (vbus & (SM5703_STATUS5_VBUSOVP | SM5703_STATUS5_VBUSUVLO)))
+		return POWER_SUPPLY_STATUS_NOT_CHARGING;
+	if (field <= 40)
+		s->input_limit_ua = 100000 + 50000 * field;
+	if ((chg & SM5703_STATUS3_DONE) && s->capacity == 100)
+		return POWER_SUPPLY_STATUS_FULL;
+	if (chg & SM5703_STATUS3_CHGON)
+		return POWER_SUPPLY_STATUS_CHARGING;
+	return POWER_SUPPLY_STATUS_NOT_CHARGING;
+}
+
+static int read_charger(struct p580_battery *chip, struct p580_sample *s)
+{
+	struct i2c_client *pmic = find_pmic(&chip->client->dev);
+	int status = POWER_SUPPLY_STATUS_UNKNOWN;
+	unsigned int vbus, chg, limit;
+	struct regmap *map;
+
+	if (!pmic)
+		return status;
+	/* Avoid racing supplier unbind, and never wait for a PM lock. */
+	if (device_trylock(&pmic->dev)) {
+		map = dev_get_regmap(&pmic->dev, NULL);
+		if (map && !regmap_read(map, SM5703_REG_STATUS5, &vbus) &&
+		    !regmap_read(map, SM5703_REG_STATUS3, &chg) &&
+		    !regmap_read(map, SM5703_REG_VBUSCNTL, &limit))
+			status = charger_state(vbus, chg, limit, s);
+		device_unlock(&pmic->dev);
+	}
+	put_device(&pmic->dev);
+	return status;
+}
+
 static void refresh(struct p580_battery *chip)
 {
 	struct p580_sample s = {0}, old;
 	struct thermal_zone_device *zone;
 	int soc, voltage, current_raw, operating, temp;
+	bool notify;
 
 	operating = i2c_smbus_read_word_data(chip->client, 0x10);
 	soc = i2c_smbus_read_word_data(chip->client, 0x05);
@@ -83,7 +164,9 @@ static void refresh(struct p580_battery *chip)
 			s.health = POWER_SUPPLY_HEALTH_GOOD;
 	}
 	s.status = POWER_SUPPLY_STATUS_UNKNOWN;
-	if (s.valid) {
+	if (s.valid && (s.ac || s.usb))
+		s.status = read_charger(chip, &s);
+	if (s.valid && s.status == POWER_SUPPLY_STATUS_UNKNOWN) {
 		if (!s.ac && !s.usb)
 			s.status = POWER_SUPPLY_STATUS_DISCHARGING;
 		else if (s.ua > 30000)
@@ -98,13 +181,22 @@ static void refresh(struct p580_battery *chip)
 	chip->sample = s;
 	mutex_unlock(&chip->lock);
 
-	if (chip->battery && (old.valid != s.valid || old.voltage_valid != s.voltage_valid || old.capacity != s.capacity ||
-	    old.status != s.status || old.health != s.health || old.temp_valid != s.temp_valid ||
-	    abs(old.temp - s.temp) >= 10))
+	/* Compare with the last notification, not the last sample: a slow
+	 * temperature drift would otherwise never reach the one-degree delta.
+	 */
+	notify = old.valid != s.valid || old.voltage_valid != s.voltage_valid ||
+		 old.capacity != s.capacity || old.status != s.status ||
+		 old.health != s.health || old.temp_valid != s.temp_valid ||
+		 abs(chip->notified_temp - s.temp) >= 10;
+	if (notify)
+		chip->notified_temp = s.temp;
+	if (chip->battery && notify)
 		power_supply_changed(chip->battery);
-	if (chip->usb && old.usb != s.usb)
+	if (chip->usb && (old.usb != s.usb ||
+			  (s.usb && old.input_limit_ua != s.input_limit_ua)))
 		power_supply_changed(chip->usb);
-	if (chip->ac && old.ac != s.ac)
+	if (chip->ac && (old.ac != s.ac ||
+			  (s.ac && old.input_limit_ua != s.input_limit_ua)))
 		power_supply_changed(chip->ac);
 }
 
@@ -119,6 +211,11 @@ static int get_property(struct power_supply *psy, enum power_supply_property p,
 	mutex_unlock(&chip->lock);
 
 	switch (p) {
+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
+		if (!s.input_limit_ua || !(psy->desc->type == POWER_SUPPLY_TYPE_USB ? s.usb : s.ac))
+			return -ENODATA;
+		value->intval = s.input_limit_ua;
+		return 0;
 	case POWER_SUPPLY_PROP_ONLINE:
 		value->intval = psy->desc->type == POWER_SUPPLY_TYPE_USB ? s.usb : s.ac;
 		return 0;
@@ -162,7 +259,9 @@ static const enum power_supply_property battery_props[] = {
 	POWER_SUPPLY_PROP_CURRENT_NOW, POWER_SUPPLY_PROP_TEMP,
 	POWER_SUPPLY_PROP_TECHNOLOGY,
 };
-static const enum power_supply_property charger_props[] = { POWER_SUPPLY_PROP_ONLINE };
+static const enum power_supply_property charger_props[] = {
+	POWER_SUPPLY_PROP_ONLINE, POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
+};
 
 static const struct power_supply_desc battery_desc = {
 	.name = "battery", .type = POWER_SUPPLY_TYPE_BATTERY,
