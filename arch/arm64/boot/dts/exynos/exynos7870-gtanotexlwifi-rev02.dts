@@ -1,0 +1,3033 @@
+/dts-v1/;
+
+/ {
+	compatible = "samsung,gtanotexlwifi\0samsung,exynos7870";
+	#address-cells = <0x02>;
+	#size-cells = <0x01>;
+	interrupt-parent = <0x01>;
+	model = "Samsung Galaxy Tab A 10.1 (2016) with S Pen (SM-P580, DECON)";
+	chassis-type = "tablet";
+	model_info-platform = "android";
+	model_info-subtype = "samsung";
+	model_info-chip = <0x1ebe>;
+	model_info-hw_rev = <0x02>;
+	model_info-hw_rev_end = <0xff>;
+
+	aliases {
+		pinctrl0 = "/soc@0/pinctrl@139f0000";
+		pinctrl1 = "/soc@0/pinctrl@148c0000";
+		pinctrl2 = "/soc@0/pinctrl@139e0000";
+		pinctrl3 = "/soc@0/pinctrl@13750000";
+		pinctrl4 = "/soc@0/pinctrl@10530000";
+		pinctrl5 = "/soc@0/pinctrl@139c0000";
+		pinctrl6 = "/soc@0/pinctrl@139b0000";
+		pinctrl7 = "/soc@0/pinctrl@139d0000";
+		mmc0 = "/soc@0/mmc@13540000";
+		mmc1 = "/soc@0/mmc@13550000";
+		mmc2 = "/soc@0/mmc@13560000";
+		serial0 = "/soc@0/serial@13800000";
+		serial1 = "/soc@0/serial@13810000";
+		serial2 = "/soc@0/serial@13820000";
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu-map {
+
+			cluster0 {
+
+				core0 {
+					cpu = <0x02>;
+				};
+
+				core1 {
+					cpu = <0x03>;
+				};
+
+				core2 {
+					cpu = <0x04>;
+				};
+
+				core3 {
+					cpu = <0x05>;
+				};
+			};
+
+			cluster1 {
+
+				core0 {
+					cpu = <0x06>;
+				};
+
+				core1 {
+					cpu = <0x07>;
+				};
+
+				core2 {
+					cpu = <0x08>;
+				};
+
+				core3 {
+					cpu = <0x09>;
+				};
+			};
+		};
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			clocks = <0x0b 0x01>;
+			clock-names = "cluster0_clk";
+			#cooling-cells = <0x02>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0d>;
+			phandle = <0x02>;
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x01>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0d>;
+			phandle = <0x03>;
+		};
+
+		cpu@2 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x02>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0d>;
+			phandle = <0x04>;
+		};
+
+		cpu@3 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x03>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0d>;
+			phandle = <0x05>;
+		};
+
+		cpu@100 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x100>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			clocks = <0x0e 0x01>;
+			clock-names = "cluster1_clk";
+			#cooling-cells = <0x02>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0f>;
+			phandle = <0x06>;
+		};
+
+		cpu@101 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x101>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0f>;
+			phandle = <0x07>;
+		};
+
+		cpu@102 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x102>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0f>;
+			phandle = <0x08>;
+		};
+
+		cpu@103 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x103>;
+			enable-method = "psci";
+			cpu-idle-states = <0x0a>;
+			cpu-supply = <0x0c>;
+			operating-points-v2 = <0x0f>;
+			phandle = <0x09>;
+		};
+
+		idle-states {
+			entry-method = "psci";
+
+			cpu-sleep {
+				compatible = "arm,idle-state";
+				status = "disabled";
+				arm,psci-suspend-param = <0x10000>;
+				local-timer-stop;
+				entry-latency-us = <0x23>;
+				exit-latency-us = <0x5a>;
+				min-residency-us = <0x2ee>;
+				phandle = <0x0a>;
+			};
+		};
+	};
+
+	oscclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00>;
+		clock-frequency = <0x18cba80>;
+		phandle = <0x1b>;
+	};
+
+	pmu {
+		compatible = "arm,cortex-a53-pmu";
+		interrupts = <0x00 0x22 0x04 0x00 0x23 0x04 0x00 0x24 0x04 0x00 0x25 0x04 0x00 0x32 0x04 0x00 0x33 0x04 0x00 0x34 0x04 0x00 0x35 0x04>;
+		interrupt-affinity = <0x06 0x07 0x08 0x09 0x02 0x03 0x04 0x05>;
+	};
+
+	psci {
+		compatible = "arm,psci";
+		method = "smc";
+		cpu_suspend = <0xc4000001>;
+		cpu_off = <0x84000002>;
+		cpu_on = <0xc4000003>;
+	};
+
+	thermal-zones {
+
+		soc-thermal {
+			polling-delay-passive = <0x00>;
+			polling-delay = <0x00>;
+			thermal-sensors = <0x10>;
+
+			trips {
+
+				soc-alert0 {
+					temperature = <0x14ff0>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					phandle = <0x11>;
+				};
+
+				soc-alert1 {
+					temperature = <0x16378>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					phandle = <0x13>;
+				};
+
+				soc-alert2 {
+					temperature = <0x17700>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					phandle = <0x14>;
+				};
+
+				soc-alert3 {
+					temperature = <0x18a88>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					phandle = <0x15>;
+				};
+
+				soc-crit {
+					temperature = <0x1c138>;
+					hysteresis = <0x00>;
+					type = "critical";
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <0x11>;
+					cooling-device = <0x12 0x01 0x01>;
+				};
+
+				map1 {
+					trip = <0x13>;
+					cooling-device = <0x02 0x02 0x02 0x06 0x02 0x02 0x12 0x02 0x02>;
+				};
+
+				map2 {
+					trip = <0x14>;
+					cooling-device = <0x12 0x03 0x03>;
+				};
+
+				map3 {
+					trip = <0x15>;
+					cooling-device = <0x02 0x05 0x05 0x06 0x05 0x05 0x12 0x03 0x03>;
+				};
+			};
+		};
+
+		battery-thermal {
+			polling-delay = <0x2710>;
+			polling-delay-passive = <0x1388>;
+			thermal-sensors = <0x16>;
+
+			trips {
+
+				trip-light {
+					temperature = <0x9c40>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+
+				trip-moderate {
+					temperature = <0xa410>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+
+				trip-severe {
+					temperature = <0xafc8>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+
+				trip-critical {
+					temperature = <0xbb80>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+
+				trip-emergency {
+					temperature = <0xcb20>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+
+				trip-shutdown {
+					temperature = <0xea60>;
+					hysteresis = <0x7d0>;
+					type = "passive";
+				};
+			};
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x01>;
+		ranges;
+
+		mfc-iova {
+			iommu-addresses = <0x17 0x00 0x1000000>;
+			phandle = <0x27>;
+		};
+
+		framebuffer@67000000 {
+			reg = <0x00 0x67000000 0xa00000>;
+			no-map;
+			iommu-addresses = <0x18 0x67000000 0xa00000>;
+			phandle = <0x7f>;
+		};
+
+		debug-snapshot@46000000 {
+			reg = <0x00 0x46000000 0x1000000>;
+			no-map;
+		};
+
+		sec-log@47000000 {
+			reg = <0x00 0x47000000 0x100000>;
+			no-map;
+		};
+
+		tima-log@52a00000 {
+			reg = <0x00 0x52a00000 0x200000>;
+			no-map;
+		};
+
+		ramoops@56000000 {
+			compatible = "ramoops";
+			reg = <0x00 0x56000000 0x100000>;
+			console-size = <0x40000>;
+			record-size = <0x40000>;
+			ftrace-size = <0x00>;
+			pmsg-size = <0x40000>;
+		};
+
+		ect@90000000 {
+			reg = <0x00 0x90000000 0x14000>;
+			no-map;
+		};
+
+		mfc-nfw@ae600000 {
+			reg = <0x00 0xae600000 0x200000>;
+			no-map;
+		};
+
+		mfc-fw@ae800000 {
+			reg = <0x00 0xae800000 0x200000>;
+			no-map;
+		};
+	};
+
+	soc@0 {
+		compatible = "simple-bus";
+		ranges = <0x00 0x00 0x00 0x20000000>;
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+
+		chipid@10100000 {
+			compatible = "samsung,exynos7870-chipid\0samsung,exynos4210-chipid";
+			reg = <0x10100000 0x100>;
+		};
+
+		thermal-sensor@10130000 {
+			compatible = "samsung,exynos7870-tmu";
+			reg = <0x10130000 0x200>;
+			interrupts = <0x00 0x1b3 0x04>;
+			clock-names = "tmu_cpucl0_apbif\0tmu_cpucl1_apbif\0tmu_apbif\0tmu_cpucl0_sclk\0tmu_cpucl1_sclk\0tmu_sclk";
+			clocks = <0x19 0x18 0x19 0x19 0x19 0x1a 0x19 0x26 0x19 0x27 0x19 0x25>;
+			#thermal-sensor-cells = <0x00>;
+			phandle = <0x10>;
+		};
+
+		watchdog@10170000 {
+			compatible = "samsung,exynos7-wdt";
+			reg = <0x10170000 0x100>;
+			interrupts = <0x00 0x64 0x04>;
+			clocks = <0x19 0x2e>;
+			clock-names = "watchdog";
+			samsung,syscon-phandle = <0x1a>;
+			timeout-sec = <0x1e>;
+		};
+
+		clock-controller@101f0000 {
+			compatible = "samsung,exynos7870-cmu-peri";
+			reg = <0x101f0000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0bus\0spi0\0spi1\0spi2\0spi3\0spi4\0uart0\0uart1\0uart2";
+			clocks = <0x1b 0x1c 0x32 0x1c 0x33 0x1c 0x34 0x1c 0x35 0x1c 0x36 0x1c 0x37 0x1c 0x38 0x1c 0x39 0x1c 0x3a>;
+			phandle = <0x19>;
+		};
+
+		clock-controller@10460000 {
+			compatible = "samsung,exynos7870-cmu-mif";
+			reg = <0x10460000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk";
+			clocks = <0x1b>;
+			phandle = <0x1c>;
+		};
+
+		clock-controller@10800000 {
+			compatible = "samsung,exynos7870-cmu-cpucl1";
+			reg = <0x10800000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0switch";
+			clocks = <0x1b 0x1c 0x84>;
+			assigned-clocks = <0x0e 0x12>;
+			assigned-clock-parents = <0x1c 0x84>;
+			phandle = <0x0e>;
+		};
+
+		clock-controller@10900000 {
+			compatible = "samsung,exynos7870-cmu-cpucl0";
+			reg = <0x10900000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0switch";
+			clocks = <0x1b 0x1c 0x83>;
+			assigned-clocks = <0x0b 0x12>;
+			assigned-clock-parents = <0x1c 0x83>;
+			phandle = <0x0b>;
+		};
+
+		system-controller@10480000 {
+			compatible = "samsung,exynos7870-pmu\0samsung,exynos7-pmu\0syscon";
+			reg = <0x10480000 0x10000>;
+			phandle = <0x1a>;
+
+			mipi-phy {
+				compatible = "samsung,exynos7870-mipi-video-phy";
+				#phy-cells = <0x01>;
+				samsung,cam0-sysreg = <0x1d>;
+				samsung,disp-sysreg = <0x1e>;
+				phandle = <0x75>;
+			};
+
+			reboot-mode {
+				compatible = "syscon-reboot-mode";
+				offset = <0x80c>;
+				mode-bootloader = <0x1234567d>;
+				mode-download = <0x12345671>;
+				mode-recovery = <0x12345674>;
+			};
+
+			syscon-poweroff {
+				compatible = "syscon-poweroff";
+				regmap = <0x1a>;
+				offset = <0x330c>;
+				mask = <0x5200>;
+			};
+
+			syscon-reboot {
+				compatible = "syscon-reboot";
+				regmap = <0x1a>;
+				offset = <0x400>;
+				mask = <0x01>;
+			};
+		};
+
+		interrupt-controller@104e1000 {
+			compatible = "arm,cortex-a15-gic";
+			reg = <0x104e1000 0x1000 0x104e2000 0x1000 0x104e4000 0x2000 0x104e6000 0x2000>;
+			interrupts = <0x01 0x09 0xff04>;
+			interrupt-controller;
+			#address-cells = <0x00>;
+			#interrupt-cells = <0x03>;
+			phandle = <0x01>;
+		};
+
+		i2c@10510000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x10510000 0x2000>;
+			interrupts = <0x00 0x173 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x1f>;
+			clock-names = "hsi2c";
+			clocks = <0x1c 0x42>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+
+			pmic@66 {
+				wakeup-source;
+				compatible = "samsung,s2mpu05-pmic";
+				reg = <0x66>;
+				interrupt-parent = <0x20>;
+				interrupts = <0x02 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x21>;
+
+				regulators {
+
+					buck1 {
+						regulator-name = "vdd_cpu";
+						regulator-min-microvolt = <0x7a120>;
+						regulator-max-microvolt = <0x13d620>;
+						regulator-ramp-delay = <0x2ee0>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x0c>;
+					};
+
+					buck2 {
+						regulator-name = "vdd_g3d";
+						regulator-min-microvolt = <0x7a120>;
+						regulator-max-microvolt = <0x13d620>;
+						regulator-ramp-delay = <0x2ee0>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x23>;
+					};
+
+					ldo2 {
+						regulator-name = "vqmmc_microsd";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x2ab980>;
+						regulator-ramp-delay = <0x2ee0>;
+						phandle = <0x3e>;
+					};
+
+					ldo3 {
+						regulator-name = "vdd_ldo3";
+						regulator-min-microvolt = "\0\f5";
+						regulator-max-microvolt = <0x243d58>;
+						regulator-ramp-delay = <0x2ee0>;
+						regulator-boot-on;
+						regulator-always-on;
+						phandle = <0x6a>;
+					};
+
+					ldo8 {
+						regulator-name = "vdd_ldo8";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x337f98>;
+						regulator-ramp-delay = <0x2ee0>;
+						phandle = <0x3f>;
+					};
+
+					ldo26 {
+						regulator-name = "vemmc";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x337f98>;
+						regulator-ramp-delay = <0x2ee0>;
+						regulator-boot-on;
+						phandle = <0x2f>;
+					};
+
+					ldo27 {
+						regulator-name = "vqemmc";
+						regulator-min-microvolt = "\0\f5";
+						regulator-max-microvolt = <0x243d58>;
+						regulator-ramp-delay = <0x2ee0>;
+						regulator-boot-on;
+						phandle = <0x30>;
+					};
+
+					ldo34 {
+						regulator-name = "VDDIO_1.8V_CAM";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x1b7740>;
+						phandle = <0x5e>;
+					};
+
+					ldo31 {
+						regulator-name = "vdd_ldo31";
+						regulator-min-microvolt = <0x2ab980>;
+						regulator-max-microvolt = <0x2ab980>;
+						regulator-boot-on;
+						regulator-always-on;
+					};
+
+					ldo33 {
+						regulator-name = "vdd_ldo33";
+						regulator-min-microvolt = <0x2ab980>;
+						regulator-max-microvolt = <0x2ab980>;
+						regulator-boot-on;
+						regulator-always-on;
+					};
+
+					ldo35 {
+						regulator-name = "LCD_1P8";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x1b7740>;
+						regulator-boot-on;
+						phandle = <0x7c>;
+					};
+
+					ldo25 {
+						regulator-name = "VDD_CODEC_1P8";
+						regulator-min-microvolt = <0x1b7740>;
+						regulator-max-microvolt = <0x1b7740>;
+						regulator-boot-on;
+						regulator-always-on;
+					};
+
+					ldo32 {
+						regulator-name = "VDD_CODEC_3P3";
+						regulator-min-microvolt = <0x325aa0>;
+						regulator-max-microvolt = <0x325aa0>;
+						regulator-boot-on;
+						regulator-always-on;
+					};
+
+					ldo29 {
+						regulator-name = "VDD_CAM_AF_2P8";
+						regulator-min-microvolt = <0x2ab980>;
+						regulator-max-microvolt = <0x2ab980>;
+						phandle = <0x63>;
+					};
+
+					ldo30 {
+						regulator-name = "VDD_CAM_CORE_1P2";
+						regulator-min-microvolt = <0x124f80>;
+						regulator-max-microvolt = <0x124f80>;
+						phandle = <0x5d>;
+					};
+				};
+			};
+		};
+
+		pinctrl@10530000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x10530000 0x1000>;
+			interrupts = <0x00 0x188 0x04>;
+
+			gpm0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			hsi2c0-bus-pins {
+				samsung,pins = "gpm0-1\0gpm0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-con-pdn = <0x03>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x1f>;
+			};
+		};
+
+		gpu@11400000 {
+			#cooling-cells = <0x02>;
+			compatible = "samsung,exynos7870-mali\0arm,mali-t830";
+			reg = <0x11400000 0x5000>;
+			interrupt-names = "job\0mmu\0gpu";
+			interrupts = <0x00 0x11a 0x04 0x00 0x11b 0x04 0x00 0x119 0x04>;
+			clock-names = "core\0bus";
+			clocks = <0x22 0x06 0x22 0x04>;
+			status = "okay";
+			mali-supply = <0x23>;
+			operating-points-v2 = <0x24>;
+			phandle = <0x12>;
+
+			opp-table {
+				compatible = "operating-points-v2";
+				phandle = <0x24>;
+
+				opp-343000000 {
+					opp-hz = <0x00 0x1471c3c0>;
+					opp-microvolt = <0xbd358>;
+				};
+
+				opp-450000000 {
+					opp-hz = <0x00 0x1ad27480>;
+					opp-microvolt = <0xbd358>;
+				};
+
+				opp-545000000 {
+					opp-hz = <0x00 0x207c0a40>;
+					opp-microvolt = <0xbd358>;
+				};
+
+				opp-676000000 {
+					opp-hz = <0x00 0x284af100>;
+					opp-microvolt = <0xbd358>;
+				};
+			};
+		};
+
+		clock-controller@11460000 {
+			compatible = "samsung,exynos7870-cmu-g3d";
+			reg = <0x11460000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0switch";
+			clocks = <0x1b 0x1c 0x29>;
+			phandle = <0x22>;
+		};
+
+		clock-controller@12cb0000 {
+			compatible = "samsung,exynos7870-cmu-mfcmscl";
+			reg = <0x12cb0000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0mfc\0mscl";
+			clocks = <0x1b 0x1c 0x30 0x1c 0x31>;
+			phandle = <0x25>;
+		};
+
+		codec@12c30000 {
+			compatible = "samsung,exynos7870-mfc";
+			reg = <0x12c30000 0x10000>;
+			interrupts = <0x00 0x162 0x04>;
+			clocks = <0x25 0x02>;
+			clock-names = "mfc";
+			iommus = <0x26>;
+			memory-region = <0x27>;
+			phandle = <0x17>;
+		};
+
+		iommu@12c90000 {
+			compatible = "samsung,exynos-sysmmu";
+			reg = <0x12c90000 0x1000>;
+			interrupts = <0x00 0x160 0x04>;
+			#iommu-cells = <0x00>;
+			clocks = <0x25 0x02>;
+			clock-names = "sysmmu";
+			phandle = <0x26>;
+		};
+
+		mmc@13540000 {
+			max-frequency = <0xbebc200>;
+			compatible = "samsung,exynos7870-dw-mshc-smu";
+			reg = <0x13540000 0x2000>;
+			interrupts = <0x00 0xf5 0x04>;
+			clock-names = "biu\0ciu";
+			clocks = <0x28 0x03 0x1c 0x25>;
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <0x29 0x2a 0x2b 0x2c 0x2d 0x2e>;
+			vmmc-supply = <0x2f>;
+			vqmmc-supply = <0x30>;
+			bus-width = <0x08>;
+			fifo-depth = <0x40>;
+			cap-mmc-highspeed;
+			mmc-hs200-1_8v;
+			samsung,dw-mshc-hs200-timing = <0x00 0x03>;
+			samsung,hs400-enhanced-strobe-only;
+			samsung,hs400-ulp-mode;
+			samsung,dw-mshc-hs400-timing = <0x00 0x03>;
+			samsung,read-strobe-delay = <0x75>;
+			samsung,dw-mshc-txdt-crc-timer-fastlimit = <0x34>;
+			samsung,dw-mshc-txdt-crc-timer-initval = <0x38>;
+			samsung,dw-mshc-ciu-div = <0x03>;
+			samsung,dw-mshc-sdr-timing = <0x00 0x04>;
+			samsung,dw-mshc-ddr-timing = <0x02 0x04>;
+			non-removable;
+		};
+
+		mmc@13550000 {
+			compatible = "samsung,exynos7870-dw-mshc-smu";
+			reg = <0x13550000 0x2000>;
+			interrupts = <0x00 0xf6 0x04>;
+			clock-names = "biu\0ciu";
+			clocks = <0x28 0x04 0x1c 0x26>;
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x31 0x32 0x33 0x34>;
+			mmc-pwrseq = <0x35>;
+			bus-width = <0x04>;
+			fifo-depth = <0x40>;
+			samsung,dw-mshc-ciu-div = <0x03>;
+			samsung,dw-mshc-sdr-timing = <0x00 0x03>;
+			samsung,dw-mshc-ddr-timing = <0x01 0x02>;
+			non-removable;
+			cap-sd-highspeed;
+			cap-sdio-irq;
+			keep-power-in-suspend;
+
+			wifi@1 {
+				compatible = "qcom,ath10k";
+				reg = <0x01>;
+				interrupts-extended = <0x36 0x02 0x02>;
+				interrupt-names = "host-wake";
+				pinctrl-names = "default";
+				pinctrl-0 = <0x37>;
+			};
+		};
+
+		mmc@13560000 {
+			max-frequency = <0xbebc200>;
+			compatible = "samsung,exynos7870-dw-mshc-smu";
+			reg = <0x13560000 0x2000>;
+			interrupts = <0x00 0xf7 0x04>;
+			clock-names = "biu\0ciu";
+			clocks = <0x28 0x05 0x1c 0x27>;
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <0x38 0x39 0x3a 0x3b 0x3c>;
+			vmmc-supply = <0x3d>;
+			vqmmc-supply = <0x3e>;
+			bus-width = <0x04>;
+			card-detect-delay = <0xc8>;
+			fifo-depth = <0x40>;
+			samsung,dw-mshc-ciu-div = <0x03>;
+			samsung,dw-mshc-sdr-timing = <0x00 0x03>;
+			samsung,dw-mshc-ddr-timing = <0x01 0x02>;
+			cap-sd-highspeed;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+			cd-gpios = <0x20 0x01 0x01>;
+			disable-wp;
+		};
+
+		phy@135c0000 {
+			compatible = "samsung,exynos7870-usbdrd-phy";
+			reg = <0x135c0000 0x100>;
+			#phy-cells = <0x01>;
+			clock-names = "phy\0ref";
+			clocks = <0x28 0x06 0x28 0x08>;
+			samsung,pmu-syscon = <0x1a>;
+			phandle = <0x40>;
+		};
+
+		usb@13600000 {
+			compatible = "samsung,exynos7870-dwusb3";
+			ranges = <0x00 0x13600000 0x10000>;
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			clock-names = "bus_early\0ref\0ctrl";
+			clocks = <0x28 0x0f 0x28 0x11 0x28 0x10>;
+			status = "okay";
+			vdd33-supply = <0x3f>;
+
+			usb@0 {
+				compatible = "snps,dwc3";
+				reg = <0x00 0x10000>;
+				interrupts = <0x00 0xe6 0x04>;
+				phy-names = "usb2-phy";
+				phys = <0x40 0x00>;
+				usb-role-switch;
+				snps,usb2-gadget-lpm-disable;
+				dr_mode = "peripheral";
+			};
+		};
+
+		clock-controller@13730000 {
+			compatible = "samsung,exynos7870-cmu-fsys";
+			reg = <0x13730000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0bus\0usb20drd";
+			clocks = <0x1b 0x1c 0x24 0x1c 0x28>;
+			phandle = <0x28>;
+		};
+
+		pinctrl@13750000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x13750000 0x1000>;
+			interrupts = <0x00 0xfa 0x04>;
+
+			gpr0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpr1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpr2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpr3-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpr4-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				interrupt-parent = <0x01>;
+				interrupts = <0x00 0x00 0x04 0x00 0x01 0x04 0x00 0x02 0x04 0x00 0x03 0x04 0x00 0x04 0x04 0x00 0x05 0x04>;
+			};
+
+			sd0-bus-width1-pins {
+				samsung,pins = "gpr1-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x2c>;
+			};
+
+			sd0-bus-width4-pins {
+				samsung,pins = "gpr1-1\0gpr1-2\0gpr1-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x2d>;
+			};
+
+			sd0-bus-width8-pins {
+				samsung,pins = "gpr1-4\0gpr1-5\0gpr1-6\0gpr1-7";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x2e>;
+			};
+
+			sd0-clk-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x29>;
+			};
+
+			sd0-clk-fast-slew-rate-1x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			sd0-clk-fast-slew-rate-2x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x01>;
+			};
+
+			sd0-clk-fast-slew-rate-3x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			sd0-clk-fast-slew-rate-4x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			sd0-clk-fast-slew-rate-5x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x04>;
+			};
+
+			sd0-clk-fast-slew-rate-6x-pins {
+				samsung,pins = "gpr0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x05>;
+			};
+
+			sd0-cmd-pins {
+				samsung,pins = "gpr0-1";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x2a>;
+			};
+
+			sd0-rdqs-pins {
+				samsung,pins = "gpr0-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x2b>;
+			};
+
+			sd1-bus-width1-pins {
+				samsung,pins = "gpr3-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-con-pdn = <0x02>;
+				samsung,pin-pud-pdn = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x33>;
+			};
+
+			sd1-bus-width4-pins {
+				samsung,pins = "gpr3-1\0gpr3-2\0gpr3-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-con-pdn = <0x02>;
+				samsung,pin-pud-pdn = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x34>;
+			};
+
+			sd1-clk-pins {
+				samsung,pins = "gpr2-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x31>;
+			};
+
+			sd1-cmd-pins {
+				samsung,pins = "gpr2-1";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x32>;
+			};
+
+			sd2-bus-width1-pins {
+				samsung,pins = "gpr4-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x3a>;
+			};
+
+			sd2-bus-width4-pins {
+				samsung,pins = "gpr4-3\0gpr4-4\0gpr4-5";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x3b>;
+			};
+
+			sd2-clk-pins {
+				samsung,pins = "gpr4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x38>;
+			};
+
+			sd2-clk-fast-slew-rate-1x-pins {
+				samsung,pins = "gpr4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			sd2-clk-fast-slew-rate-2x-pins {
+				samsung,pins = "gpr4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x01>;
+			};
+
+			sd2-clk-fast-slew-rate-3x-pins {
+				samsung,pins = "gpr4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			sd2-clk-fast-slew-rate-4x-pins {
+				samsung,pins = "gpr4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			sd2-cmd-pins {
+				samsung,pins = "gpr4-1";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x39>;
+			};
+		};
+
+		serial@13800000 {
+			compatible = "samsung,exynos7870-uart\0samsung,exynos8895-uart";
+			reg = <0x13800000 0x100>;
+			interrupts = <0x00 0x1a5 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x41>;
+			clock-names = "uart\0clk_uart_baud0";
+			clocks = <0x19 0x29 0x19 0x28>;
+			samsung,uart-fifosize = <0x10>;
+			status = "okay";
+		};
+
+		serial@13810000 {
+			compatible = "samsung,exynos7870-uart\0samsung,exynos8895-uart";
+			reg = <0x13810000 0x100>;
+			interrupts = <0x00 0x1a6 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x42>;
+			clock-names = "uart\0clk_uart_baud0";
+			clocks = <0x19 0x2b 0x19 0x2a>;
+			samsung,uart-fifosize = <0x100>;
+			status = "okay";
+
+			bluetooth {
+				compatible = "qcom,qca9377-bt";
+				enable-gpios = <0x43 0x00 0x00>;
+				max-speed = <0xe1000>;
+			};
+		};
+
+		serial@13820000 {
+			compatible = "samsung,exynos7870-uart\0samsung,exynos8895-uart";
+			reg = <0x13820000 0x100>;
+			interrupts = <0x00 0x1a7 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x44>;
+			clock-names = "uart\0clk_uart_baud0";
+			clocks = <0x19 0x2d 0x19 0x2c>;
+			samsung,uart-fifosize = <0x100>;
+			status = "okay";
+		};
+
+		i2c@13830000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13830000 0x100>;
+			interrupts = <0x00 0x1a8 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x45>;
+			clock-names = "i2c";
+			clocks = <0x19 0x0c>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			fuel-gauge@71 {
+				extcon = <0x53>;
+				compatible = "samsung,gtanotexlwifi-battery-monitor";
+				reg = <0x71>;
+				interrupt-parent = <0x20>;
+				interrupts = <0x03 0x02>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x46>;
+				monitored-battery = <0x47>;
+				siliconmitus,battery-table-discharge = <0x1400 0x1b88 0x1ce5 0x1d35 0x1d5a 0x1d78 0x1ddd 0x1e37 0x1e78 0x1ed7 0x1efb 0x1f72 0x2008 0x2133 0x220c 0x2400>;
+				siliconmitus,battery-table-charge = <0x1400 0x1b88 0x1ce5 0x1d35 0x1d5a 0x1d78 0x1ddd 0x1e37 0x1e78 0x1ed7 0x1efb 0x1f72 0x2008 0x2133 0x220c 0x2400>;
+				siliconmitus,battery-table-soc = <0x00 0x81 0x1f7 0x28c 0x36d 0x658 0xaba 0x1207 0x1954 0x1f2b 0x20a1 0x238d 0x2964 0x31dc 0x371e 0x3749>;
+				siliconmitus,rce-values = <0x749 0x580 0x371>;
+				siliconmitus,dtcd-value = <0x01>;
+				siliconmitus,rs-values = <0x9b 0x47a 0x3800 0xa4>;
+				siliconmitus,vit-period = <0x3506>;
+				siliconmitus,mix-values = <0x503 0x04>;
+				siliconmitus,topoff-soc = <0x00 0x05>;
+				siliconmitus,volt-cal = <0x809e>;
+				siliconmitus,curr-cal = <0x7a85>;
+				siliconmitus,temp-std = <0x19>;
+				siliconmitus,temp-offset = <0x0a>;
+				siliconmitus,temp-offset-cal = <0x01>;
+				siliconmitus,charge-offset-cal = <0xffffffff>;
+				siliconmitus,tem-poff = <0xd48 0x32 0xd16 0x32>;
+				siliconmitus,alert-soc-percent = <0x02>;
+			};
+		};
+
+		i2c@13840000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13840000 0x100>;
+			interrupts = <0x00 0x1a9 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x49>;
+			clock-names = "i2c";
+			clocks = <0x19 0x0d>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			touchscreen@49 {
+				compatible = "st,stmfts";
+				reg = <0x49>;
+				interrupt-parent = <0x20>;
+				interrupts = <0x04 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x4a>;
+				touchscreen-size-x = <0x4b0>;
+				touchscreen-size-y = <0x780>;
+				touch-key-connected;
+				vdd-supply = <0x4b>;
+				avdd-supply = <0x4c>;
+			};
+		};
+
+		i2c@13850000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13850000 0x100>;
+			interrupts = <0x00 0x1aa 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x4d>;
+			clock-names = "i2c";
+			clocks = <0x19 0x0e>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			extcon@25 {
+				compatible = "siliconmitus,sm5703-muic";
+				reg = <0x25>;
+				interrupt-parent = <0x36>;
+				interrupts = <0x06 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x4e>;
+				phandle = <0x53>;
+			};
+		};
+
+		i2c@13860000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13860000 0x100>;
+			interrupts = <0x00 0x1ab 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x4f>;
+			clock-names = "i2c";
+			clocks = <0x19 0x0f>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		i2c@13870000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13870000 0x100>;
+			interrupts = <0x00 0x1ac 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x50>;
+			clock-names = "i2c";
+			clocks = <0x19 0x10>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			pmic@49 {
+				compatible = "siliconmitus,sm5703";
+				reg = <0x49>;
+				interrupt-parent = <0x36>;
+				interrupts = <0x07 0x08>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x51>;
+				reset-gpios = <0x52 0x04 0x01>;
+
+				charger {
+					compatible = "siliconmitus,sm5703-charger";
+					monitored-battery = <0x47>;
+					extcon = <0x53>;
+					pinctrl-names = "default";
+					pinctrl-0 = <0x54>;
+					enable-gpios = <0x55 0x03 0x01>;
+					input-current-limit-microamp = <0x192d50>;
+					phandle = <0x48>;
+				};
+
+				flash {
+					compatible = "siliconmitus,sm5703-flash";
+
+					led {
+						function = "flash";
+						color = <0x00>;
+						led-max-microamp = <0x249f0>;
+						flash-max-microamp = <0x124f80>;
+						flash-max-timeout-us = <0x186a00>;
+					};
+				};
+			};
+		};
+
+		i2c@13880000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13880000 0x100>;
+			interrupts = <0x00 0x1ad 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x56>;
+			clock-names = "i2c";
+			clocks = <0x19 0x11>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			audio-codec@1b {
+				compatible = "realtek,rt5659";
+				reg = <0x1b>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x57>;
+				realtek,ldo1-en-gpios = <0x58 0x02 0x00>;
+				realtek,reset-gpios = <0x58 0x03 0x00>;
+				realtek,in3-differential;
+				realtek,in4-differential;
+				phandle = <0x8e>;
+			};
+		};
+
+		i2c@13890000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x13890000 0x100>;
+			interrupts = <0x00 0x1ae 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x59>;
+			clock-names = "i2c";
+			clocks = <0x19 0x12>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		i2c@138a0000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x138a0000 0x1000>;
+			interrupts = <0x00 0x1c1 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x5a>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x06>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			clock-frequency = <0x61a80>;
+
+			camera@37 {
+				compatible = "samsung,s5k4h5yc";
+				reg = <0x37>;
+				clocks = <0x1c 0x2c>;
+				assigned-clocks = <0x1c 0x72 0x1c 0x0e>;
+				assigned-clock-parents = <0x1b 0x00>;
+				assigned-clock-rates = <0x00 0x18cba80>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x5b>;
+				avdd-supply = <0x5c>;
+				dvdd-supply = <0x5d>;
+				vddio-supply = <0x5e>;
+				reset-gpios = <0x5f 0x03 0x01>;
+				orientation = <0x01>;
+				rotation = <0x10e>;
+				lens-focus = <0x60>;
+
+				port {
+
+					endpoint {
+						data-lanes = <0x01 0x02 0x03 0x04>;
+						link-frequencies = <0x00 0x1488a720>;
+						remote-endpoint = <0x61>;
+						phandle = <0x77>;
+					};
+				};
+			};
+		};
+
+		i2c@138b0000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x138b0000 0x1000>;
+			interrupts = <0x00 0x1c2 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x62>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x07>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			clock-frequency = <0x61a80>;
+
+			lens@c {
+				vddio-supply = <0x5e>;
+				compatible = "dongwoon,dw9807-vcm";
+				reg = <0x0c>;
+				vdd-supply = <0x63>;
+				dongwoon,sac-mode = <0x03>;
+				dongwoon,vcm-prescale = <0x01>;
+				dongwoon,sac-timing = <0x36>;
+				phandle = <0x60>;
+			};
+
+			eeprom@58 {
+				compatible = "atmel,24c64";
+				reg = <0x58>;
+				pagesize = <0x20>;
+				read-only;
+				vcc-supply = <0x5e>;
+			};
+		};
+
+		i2c@138c0000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x138c0000 0x1000>;
+			interrupts = <0x00 0x1c3 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x64>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x08>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			clock-frequency = <0x61a80>;
+
+			camera@30 {
+				compatible = "hynix,sr259";
+				reg = <0x30>;
+				clocks = <0x1c 0x2d>;
+				assigned-clocks = <0x1c 0x73 0x1c 0x0f>;
+				assigned-clock-parents = <0x1b 0x00>;
+				assigned-clock-rates = <0x00 0x18cba80>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x65>;
+				vddio-supply = <0x5e>;
+				avdd-supply = <0x66>;
+				reset-gpios = <0x5f 0x01 0x01>;
+				enable-gpios = <0x67 0x05 0x00>;
+				orientation = <0x00>;
+				rotation = <0x5a>;
+
+				port {
+
+					endpoint {
+						data-lanes = <0x01>;
+						link-frequencies = <0x00 0x14ebd5c0>;
+						remote-endpoint = <0x68>;
+						phandle = <0x78>;
+					};
+				};
+			};
+		};
+
+		i2c@138d0000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x138d0000 0x100>;
+			interrupts = <0x00 0x1c5 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x69>;
+			clock-names = "i2c";
+			clocks = <0x19 0x13>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			samsung,i2c-sda-delay = <0x64>;
+			samsung,i2c-max-bus-freq = <0x61a80>;
+
+			accelerometer@1d {
+				st,drdy-int-pin = <0x01>;
+				interrupts = <0x07 0x01>;
+				interrupt-parent = <0x20>;
+				pinctrl-0 = <0x5807>;
+				pinctrl-names = "default";
+				compatible = "st,lis2hh12";
+				reg = <0x1d>;
+				vddio-supply = <0x6a>;
+				mount-matrix = "1\00\00\00\01\00\00\00\0-1";
+			};
+
+			light-sensor@10 {
+				compatible = "capella,cm3323";
+				reg = <0x10>;
+			};
+		};
+
+		i2c@138e0000 {
+			compatible = "samsung,exynos7870-i2c\0samsung,s3c2440-i2c";
+			reg = <0x138e0000 0x100>;
+			interrupts = <0x00 0x1c6 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x6b>;
+			clock-names = "i2c";
+			clocks = <0x19 0x14>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		i2c@138f0000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x138f0000 0x1000>;
+			interrupts = <0x00 0x1c8 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x6c>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x09>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "okay";
+			clock-frequency = <0x61a80>;
+
+			digitizer@56 {
+				compatible = "wacom,w9019-gtanote";
+				reg = <0x56>;
+				interrupt-parent = <0x43>;
+				interrupts = <0x06 0x02>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x6d 0x6e 0x6f>;
+				vdd-supply = <0x70>;
+				flash-mode-gpios = <0x71 0x02 0x00>;
+				pen-detect-gpios = <0x43 0x05 0x01>;
+				pen-insert-gpios = <0x36 0x05 0x00>;
+				touchscreen-size-x = <0x549b>;
+				touchscreen-size-y = <0x34e1>;
+				touchscreen-max-pressure = <0x7ff>;
+				touchscreen-inverted-x;
+				touchscreen-swapped-x-y;
+			};
+		};
+
+		i2c@13950000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x13950000 0x1000>;
+			interrupts = <0x00 0x1c9 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x72>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x0a>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		i2c@13960000 {
+			compatible = "samsung,exynos7870-hsi2c\0samsung,exynos7-hsi2c";
+			reg = <0x13960000 0x1000>;
+			interrupts = <0x00 0x1ca 0x04>;
+			pinctrl-names = "default";
+			pinctrl-0 = <0x73>;
+			clock-names = "hsi2c";
+			clocks = <0x19 0x0b>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			status = "disabled";
+		};
+
+		pinctrl@139b0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x139b0000 0x1000>;
+			interrupts = <0x00 0x1b6 0x04>;
+
+			gpb0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x84>;
+			};
+
+			gpc1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc4-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc5-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc6-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc8-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpc9-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpd1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x55>;
+			};
+
+			gpd2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpd3-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x58>;
+			};
+
+			gpd4-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x43>;
+			};
+
+			gpe0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpf0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpf1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpf2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpf3-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x5f>;
+			};
+
+			gpf4-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			decon-te-off-pins {
+				samsung,pins = "gpe0-2";
+				samsung,pin-function = <0x00>;
+			};
+
+			decon-te-on-pins {
+				samsung,pins = "gpe0-2";
+				samsung,pin-function = <0x02>;
+			};
+
+			ese-pvdd-en-pins {
+				samsung,pins = "gpf4-0";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			fimc-is-flash-pins {
+				samsung,pins = "gpd3-2\0gpd3-3";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			fimc-is-mclk0-fn-pins {
+				samsung,pins = "gpe0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x01>;
+				phandle = <0x5b>;
+			};
+
+			fimc-is-mclk0-in-pins {
+				samsung,pins = "gpe0-0";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			fimc-is-mclk0-out-pins {
+				samsung,pins = "gpe0-0";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			fimc-is-mclk1-fn-pins {
+				samsung,pins = "gpe0-1";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x01>;
+				phandle = <0x65>;
+			};
+
+			fimc-is-mclk1-in-pins {
+				samsung,pins = "gpe0-1";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			fimc-is-mclk1-out-pins {
+				samsung,pins = "gpe0-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			fimc-is-mclk2-fn-pins {
+				samsung,pins = "gpf4-4";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			fimc-is-mclk2-out-pins {
+				samsung,pins = "gpf4-4";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+				samsung,pin-val = <0x00>;
+			};
+
+			hsi2c1-bus-pins {
+				samsung,pins = "gpf0-1\0gpf0-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x5a>;
+			};
+
+			hsi2c2-bus-pins {
+				samsung,pins = "gpf1-1\0gpf1-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x62>;
+			};
+
+			hsi2c3-bus-pins {
+				samsung,pins = "gpf0-3\0gpf0-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x64>;
+			};
+
+			hsi2c4-bus-pins {
+				samsung,pins = "gpf2-1\0gpf2-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x6c>;
+			};
+
+			hsi2c5-bus-pins {
+				samsung,pins = "gpf3-0\0gpf3-1";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x72>;
+			};
+
+			hsi2c6-bus-pins {
+				samsung,pins = "gpf3-2\0gpf3-3";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x73>;
+			};
+
+			i2c0-bus-pins {
+				samsung,pins = "gpc4-1\0gpc4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x45>;
+			};
+
+			i2c2-bus-pins {
+				samsung,pins = "gpc8-1\0gpc8-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x4d>;
+			};
+
+			i2c3-bus-pins {
+				samsung,pins = "gpc9-1\0gpc9-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x4f>;
+			};
+
+			i2c4-bus-pins {
+				samsung,pins = "gpc1-1\0gpc1-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-con-pdn = <0x03>;
+				samsung,pin-pud-pdn = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x50>;
+			};
+
+			i2c5-bus-pins {
+				samsung,pins = "gpc1-3\0gpc1-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x56>;
+			};
+
+			i2c7-bus-pins {
+				samsung,pins = "gpc4-3\0gpc4-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x69>;
+			};
+
+			i2c8-bus-pins {
+				samsung,pins = "gpc5-1\0gpc5-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x6b>;
+			};
+
+			nfc-n5-firm-pins {
+				samsung,pins = "gpd4-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-val = <0x01>;
+			};
+
+			nfc-pvdd-en-pins {
+				samsung,pins = "gpd2-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			pwm-tout0-pins {
+				samsung,pins = "gpc0-1";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			pwm-tout1-pins {
+				samsung,pins = "gpc0-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi1-bus-pins {
+				samsung,pins = "gpf3-3\0gpf3-2\0gpf3-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi1-cs0-pins {
+				samsung,pins = "gpf3-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi1-cs1-pins {
+				samsung,pins = "gpd1-0";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi2-bus-pins {
+				samsung,pins = "gpf4-3\0gpf4-2\0gpf4-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi2-cs0-pins {
+				samsung,pins = "gpf4-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi2-cs1-pins {
+				samsung,pins = "gpd1-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi3-bus-pins {
+				samsung,pins = "gpc6-0\0gpc6-2\0gpc6-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi3-bus-suspend-pins {
+				samsung,pins = "gpc6-0\0gpc6-2\0gpc6-3";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi3-cs-pins {
+				samsung,pins = "gpc6-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi4-bus-pins {
+				samsung,pins = "gpc4-2\0gpc5-0\0gpc5-1";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi4-cs-pins {
+				samsung,pins = "gpc4-3";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi4-cs-func-pins {
+				samsung,pins = "gpc4-3";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			spi4-miso-pins {
+				samsung,pins = "gpc5-0";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud-pdn = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			spi4-mosi-sck-ssn-pins {
+				samsung,pins = "gpc5-1\0gpc4-2\0gpc4-3";
+				samsung,pin-function = <0x03>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x03>;
+			};
+
+			uart0-bus-pins {
+				samsung,pin-pud = <0x00>;
+				samsung,pins = "gpd2-3\0gpd2-2\0gpd2-1\0gpd2-0";
+				samsung,pin-function = <0x02>;
+				phandle = <0x41>;
+			};
+
+			uart1-bus-pins {
+				samsung,pin-pud = <0x00>;
+				samsung,pins = "gpb0-3\0gpb0-2\0gpb0-1\0gpb0-0";
+				samsung,pin-function = <0x02>;
+				phandle = <0x42>;
+			};
+
+			chg-en-pins {
+				samsung,pins = "gpd1-3";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x54>;
+			};
+
+			codec-ctrl-pins {
+				samsung,pins = "gpd3-2\0gpd3-3";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				samsung,pin-val = <0x01>;
+				phandle = <0x57>;
+			};
+
+			lcd-rst-pins {
+				samsung,pins = "gpd4-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x7d>;
+			};
+
+			lcd-buck-en-pins {
+				samsung,pins = "gpd3-4";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x90>;
+			};
+
+			epen-irq-pins {
+				samsung,pins = "gpd4-6";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				phandle = <0x6d>;
+			};
+
+			epen-pdct-pins {
+				samsung,pins = "gpd4-5";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				phandle = <0x6e>;
+			};
+		};
+
+		pinctrl@139c0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x139c0000 0x1000>;
+			interrupts = <0x00 0x1b7 0x04>;
+
+			gpc2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x8a>;
+			};
+
+			i2c6-bus-pins {
+				samsung,pins = "gpc2-1\0gpc2-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x59>;
+			};
+
+			nfc-en-pins {
+				samsung,pins = "gpc2-2";
+				samsung,pin-function = <0x01>;
+				samsung,pin-con-pdn = <0x03>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				samsung,pin-val = <0x01>;
+			};
+
+			nfc-n5-clk-req-pins {
+				samsung,pins = "gpc2-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+
+			nfc-pd-pins {
+				samsung,pins = "gpc2-2";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+		};
+
+		pinctrl@139d0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x139d0000 0x1000>;
+			interrupts = <0x00 0x1b8 0x04>;
+
+			gpc3-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x71>;
+			};
+
+			i2c1-bus-pins {
+				samsung,pins = "gpc3-1\0gpc3-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x49>;
+			};
+
+			ese-cs-func-pins {
+				samsung,pins = "gpc3-2";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				samsung,pin-val = <0x01>;
+			};
+
+			ese-cs-func-suspend-pins {
+				samsung,pins = "gpc3-2";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x01>;
+				samsung,pin-drv = <0x00>;
+			};
+		};
+
+		pinctrl@139e0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x139e0000 0x1000>;
+			interrupts = <0x00 0x1b9 0x04>;
+
+			gpc7-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x52>;
+			};
+
+			spi0-bus-pins {
+				samsung,pins = "gpc7-3\0gpc7-2\0gpc7-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			spi0-cs0-pins {
+				samsung,pins = "gpc7-1";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			spi0-cs1-pins {
+				samsung,pins = "gpc7-4";
+				samsung,pin-function = <0x01>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+			};
+		};
+
+		pinctrl@139f0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x139f0000 0x1000>;
+
+			acc-int-pins {
+				samsung,pin-drv = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-function = <0x0f>;
+				phandle = <0x5807>;
+				samsung,pins = "gpa0-7";
+			};
+
+			wakeup-interrupt-controller {
+				compatible = "samsung,exynos7870-wakeup-eint\0samsung,exynos7-wakeup-eint";
+				interrupt-parent = <0x01>;
+				interrupts = <0x00 0x10 0x04>;
+			};
+
+			etc0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			etc1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpa0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				interrupt-parent = <0x01>;
+				interrupts = <0x00 0x00 0x04 0x00 0x01 0x04 0x00 0x02 0x04 0x00 0x03 0x04 0x00 0x04 0x04 0x00 0x05 0x04 0x00 0x06 0x04 0x00 0x07 0x04>;
+				phandle = <0x20>;
+			};
+
+			gpa1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				interrupt-parent = <0x01>;
+				interrupts = <0x00 0x08 0x04 0x00 0x09 0x04 0x00 0x0a 0x04 0x00 0x0b 0x04 0x00 0x0c 0x04 0x00 0x0d 0x04 0x00 0x0e 0x04 0x00 0x0f 0x04>;
+				phandle = <0x67>;
+			};
+
+			gpa2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				phandle = <0x36>;
+			};
+
+			gpq0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			bt-btwake-pins {
+				samsung,pins = "gpa1-2";
+				samsung,pin-function = <0x01>;
+				samsung,pin-con-pdn = <0x03>;
+				samsung,pin-pud-pdn = <0x00>;
+				samsung,pin-pud = <0x00>;
+			};
+
+			bt-hostwake-pins {
+				samsung,pins = "gpa1-6";
+				samsung,pin-function = <0x00>;
+				samsung,pin-con-pdn = <0x02>;
+				samsung,pin-pud-pdn = <0x00>;
+				samsung,pin-pud = <0x00>;
+			};
+
+			gnss-sensor-i2c-pins {
+				samsung,pins = "gpa2-5\0gpa2-4";
+				samsung,pin-function = <0x06>;
+				samsung,pin-pud = <0x00>;
+			};
+
+			gnss-sensor-irq-pins {
+				samsung,pins = "gpa2-3";
+				samsung,pin-function = <0x06>;
+				samsung,pin-pud = <0x03>;
+			};
+
+			nfc-int-pins {
+				samsung,pins = "gpa2-6";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x01>;
+			};
+
+			uart2-bus-pins {
+				samsung,pins = "gpa1-1\0gpa1-0";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				phandle = <0x44>;
+			};
+
+			uart2-sleep-pins {
+				samsung,pins = "gpa1-1";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x01>;
+			};
+
+			key-power-pins {
+				samsung,pins = "gpa0-0";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x85>;
+			};
+
+			key-voldown-pins {
+				samsung,pins = "gpa2-1";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x86>;
+			};
+
+			key-volup-pins {
+				samsung,pins = "gpa2-0";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x87>;
+			};
+
+			jack-det-pins {
+				samsung,pins = "gpa0-5";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x8f>;
+			};
+
+			key-home-pins {
+				samsung,pins = "gpa1-7";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x88>;
+			};
+
+			hall-cover-pins {
+				samsung,pins = "gpa1-3";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x89>;
+			};
+
+			wlan-host-wake-pins {
+				samsung,pins = "gpa2-2";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x37>;
+			};
+
+			pmic-irq-pins {
+				samsung,pins = "gpa0-2";
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x03>;
+				phandle = <0x21>;
+			};
+
+			touch-irq-pins {
+				samsung,pins = "gpa0-4";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x4a>;
+			};
+
+			if-pmic-irq-pins {
+				samsung,pins = "gpa2-7";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x51>;
+			};
+
+			muic-irq-pins {
+				samsung,pins = "gpa2-6";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x4e>;
+			};
+
+			fuel-irq-pins {
+				samsung,pins = "gpa0-3";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x46>;
+			};
+
+			dwmmc2-irq-pins {
+				samsung,pins = "gpa0-1";
+				samsung,pin-function = <0x0f>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x00>;
+				phandle = <0x3c>;
+			};
+
+			epen-sense-pins {
+				samsung,pins = "gpa2-5";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				phandle = <0x6f>;
+			};
+		};
+
+		csis@14420000 {
+			compatible = "samsung,exynos7870-csis";
+			reg = <0x14420000 0x10000 0x14460000 0x10000>;
+			interrupts = <0x00 0x90 0x04 0x00 0x91 0x04>;
+			clocks = <0x74 0x04 0x74 0x05>;
+			clock-names = "aclk\0pclk";
+			phys = <0x75 0x00 0x75 0x02>;
+			phy-names = "csis0\0csis1";
+			iommus = <0x76>;
+			status = "okay";
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						data-lanes = <0x01 0x02 0x03 0x04>;
+						remote-endpoint = <0x77>;
+						phandle = <0x61>;
+					};
+				};
+
+				port@1 {
+					reg = <0x01>;
+
+					endpoint {
+						data-lanes = <0x01>;
+						remote-endpoint = <0x78>;
+						phandle = <0x68>;
+					};
+				};
+			};
+		};
+
+		iommu@14470000 {
+			compatible = "samsung,exynos-sysmmu";
+			reg = <0x14470000 0x1000>;
+			interrupts = <0x00 0x80 0x04>;
+			#iommu-cells = <0x00>;
+			clocks = <0x74 0x04>;
+			clock-names = "sysmmu";
+			phandle = <0x76>;
+		};
+
+		clock-controller@144d0000 {
+			compatible = "samsung,exynos7870-cmu-isp";
+			reg = <0x144d0000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0cam\0isp\0vra";
+			clocks = <0x1b 0x1c 0x2a 0x1c 0x2b 0x1c 0x2f>;
+			phandle = <0x74>;
+		};
+
+		system-controller@144f1040 {
+			compatible = "samsung,exynos7870-cam0-sysreg\0syscon";
+			reg = <0x144f1040 0x04>;
+			phandle = <0x1d>;
+		};
+
+		dsi@14800000 {
+			compatible = "samsung,exynos7870-mipi-dsi";
+			reg = <0x14800000 0x100>;
+			interrupts = <0x00 0xcf 0x04>;
+			clocks = <0x79 0x0c 0x79 0x0a 0x79 0x21 0x79 0x1f>;
+			clock-names = "bus\0pll\0byte\0esc";
+			phys = <0x75 0x01>;
+			phy-names = "dsim";
+			status = "okay";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			samsung,burst-clock-frequency = <0x3b7874f0>;
+			samsung,esc-clock-frequency = <0xf42400>;
+			samsung,pll-clock-frequency = <0x18cba80>;
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						remote-endpoint = <0x7a>;
+						phandle = <0x80>;
+					};
+				};
+			};
+
+			panel@0 {
+				compatible = "boe,hx8279d-gtanote\0himax,hx8279";
+				reg = <0x00>;
+				vdd-supply = <0x7b>;
+				iovcc-supply = <0x7c>;
+				reset-gpios = <0x43 0x01 0x00>;
+				pinctrl-names = "default";
+				pinctrl-0 = <0x7d>;
+			};
+		};
+
+		display-controller@14830000 {
+			compatible = "samsung,exynos7870-decon";
+			reg = <0x14830000 0x8000>;
+			interrupts = <0x00 0xc9 0x04 0x00 0xca 0x04 0x00 0xcb 0x04>;
+			interrupt-names = "fifo\0vsync\0lcd_sys";
+			clocks = <0x79 0x23 0x79 0x19 0x79 0x1a 0x79 0x1c>;
+			clock-names = "pclk_decon0\0aclk_decon0\0decon0_eclk\0decon0_vclk";
+			iommus = <0x7e>;
+			status = "okay";
+			memory-region = <0x7f>;
+			phandle = <0x18>;
+
+			port {
+
+				endpoint {
+					remote-endpoint = <0x80>;
+					phandle = <0x7a>;
+				};
+			};
+		};
+
+		iommu@14860000 {
+			compatible = "samsung,exynos-sysmmu";
+			reg = <0x14860000 0x1000>;
+			interrupts = <0x00 0xc1 0x04>;
+			#iommu-cells = <0x00>;
+			clocks = <0x79 0x19>;
+			clock-names = "sysmmu";
+			phandle = <0x7e>;
+		};
+
+		pinctrl@148c0000 {
+			compatible = "samsung,exynos7870-pinctrl";
+			reg = <0x148c0000 0x1000>;
+			interrupts = <0x00 0x44 0x04>;
+
+			gpz0-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpz1-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			gpz2-gpio-bank {
+				gpio-controller;
+				#gpio-cells = <0x02>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+			};
+
+			i2s-amp-bus-pins {
+				samsung,pins = "gpz1-5";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-amp-bus-idle-pins {
+				samsung,pins = "gpz1-5";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-bt-bus-pins {
+				samsung,pins = "gpz0-0\0gpz0-1\0gpz0-2\0gpz0-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-bt-bus-idle-pins {
+				samsung,pins = "gpz0-0\0gpz0-1\0gpz0-2\0gpz0-3";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-pmic-amp-bus-pins {
+				samsung,pins = "gpz1-0\0gpz1-1\0gpz1-2\0gpz1-3\0gpz1-4";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x05>;
+			};
+
+			i2s-pmic-amp-bus-idle-pins {
+				samsung,pins = "gpz1-0\0gpz1-1\0gpz1-2\0gpz1-3\0gpz1-4";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x05>;
+			};
+
+			i2s-pmic-bus-pins {
+				samsung,pins = "gpz1-0\0gpz1-2\0gpz1-3\0gpz1-4";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x05>;
+			};
+
+			i2s-pmic-bus-idle-pins {
+				samsung,pins = "gpz1-0\0gpz1-2\0gpz1-3\0gpz1-4";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x05>;
+			};
+
+			i2s-fm-bus-pins {
+				samsung,pins = "gpz2-0\0gpz2-1\0gpz2-2\0gpz2-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-fm-bus-idle-pins {
+				samsung,pins = "gpz2-0\0gpz2-1\0gpz2-2\0gpz2-3";
+				samsung,pin-function = <0x00>;
+				samsung,pin-pud = <0x00>;
+				samsung,pin-drv = <0x02>;
+			};
+
+			i2s-extcodec-bus-pins {
+				samsung,pins = "gpz1-0\0gpz1-1\0gpz1-2\0gpz1-3";
+				samsung,pin-function = <0x02>;
+				samsung,pin-pud = <0x03>;
+				samsung,pin-drv = <0x02>;
+				phandle = <0x82>;
+			};
+		};
+
+		clock-controller@148d0000 {
+			compatible = "samsung,exynos7870-cmu-dispaud";
+			reg = <0x148d0000 0x1000>;
+			#clock-cells = <0x01>;
+			clock-names = "oscclk\0bus\0decon_eclk\0decon_vclk";
+			clocks = <0x1b 0x1c 0x21 0x1c 0x22 0x1c 0x23>;
+			phandle = <0x79>;
+		};
+
+		system-controller@148f100c {
+			compatible = "samsung,exynos7870-disp-sysreg\0syscon";
+			reg = <0x148f100c 0x04>;
+			phandle = <0x1e>;
+		};
+
+		adc@10550000 {
+			compatible = "samsung,exynos7870-adc";
+			reg = <0x10550000 0x100>;
+			interrupts = <0x00 0x18b 0x04>;
+			clocks = <0x1c 0x65>;
+			clock-names = "adc";
+			#io-channel-cells = <0x01>;
+			phandle = <0x83>;
+		};
+
+		audio-subsystem@148f1000 {
+			compatible = "samsung,exynos7870-lpass";
+			reg = <0x148f1000 0x04>;
+			clocks = <0x79 0x08 0x79 0x06 0x79 0x04>;
+			clock-names = "apb_aud\0fout_aud_pll\0dout_mi2s";
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			ranges;
+
+			dma-controller@14890000 {
+				compatible = "arm,pl330\0arm,primecell";
+				reg = <0x14890000 0x1000>;
+				interrupts = <0x00 0x49 0x04>;
+				clocks = <0x79 0x0b>;
+				clock-names = "apb_pclk";
+				#dma-cells = <0x01>;
+				arm,primecell-periphid = <0x341330>;
+				phandle = <0x81>;
+			};
+
+			i2s@148a0000 {
+				compatible = "samsung,exynos7-i2s1";
+				reg = <0x148a0000 0x100>;
+				interrupts = <0x00 0x45 0x04>;
+				dmas = <0x81 0x00 0x81 0x02>;
+				dma-names = "tx\0rx";
+				clocks = <0x79 0x08 0x79 0x08 0x79 0x15>;
+				clock-names = "iis\0i2s_opclk0\0i2s_opclk1";
+				pinctrl-names = "default";
+				pinctrl-0 = <0x82>;
+				assigned-clocks = <0x79 0x04>;
+				assigned-clock-rates = <0x5dc0013>;
+				#sound-dai-cells = <0x01>;
+				phandle = <0x8c>;
+			};
+
+			audio-mixer@14880000 {
+				compatible = "samsung,s1402x";
+				reg = <0x14880000 0x200>;
+				clocks = <0x79 0x05 0x79 0x16>;
+				clock-names = "audmixer_dout\0audmixer_aclk";
+				#sound-dai-cells = <0x01>;
+				phandle = <0x8d>;
+			};
+		};
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <0x01 0x0d 0xff08 0x01 0x0e 0xff08 0x01 0x0b 0xff08 0x01 0x0a 0xff08>;
+		clock-frequency = <0x18cba80>;
+	};
+
+	chosen {
+		#address-cells = <0x02>;
+		#size-cells = <0x01>;
+		ranges;
+		stdout-path = "/soc@0/serial@13820000";
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x00 0x40000000 0x3e400000>;
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x00 0x80000000 0x80000000>;
+	};
+
+	battery {
+		compatible = "simple-battery";
+		device-chemistry = "lithium-ion";
+		charge-full-design-microamp-hours = <0x6f63a0>;
+		voltage-max-design-microvolt = <0x426030>;
+		voltage-min-design-microvolt = <0x33e140>;
+		constant-charge-voltage-max-microvolt = <0x419ce0>;
+		constant-charge-current-max-microamp = <0x249f00>;
+		charge-term-current-microamp = <0x5b8d8>;
+		operating-range-celsius = <0x00 0x32>;
+		phandle = <0x47>;
+	};
+
+	thermal-sensor {
+		compatible = "generic-adc-thermal";
+		#thermal-sensor-cells = <0x00>;
+		io-channels = <0x83 0x01>;
+		io-channel-names = "sensor-channel";
+		temperature-lookup-table = <0xffffb1e0 0xddf 0xffffc568 0xd67 0xffffd8f0 0xcd4 0xffffec78 0xc45 0x00 0xb94 0x1388 0xade 0x2710 0xa1a 0x3a98 0x958 0x4e20 0x894 0x61a8 0x7d2 0x7530 0x718 0x88b8 0x670 0x9c40 0x5c4 0xafc8 0x51e 0xc350 0x499 0xd6d8 0x413 0xea60 0x3ac 0xfde8 0x346 0x11170 0x2ea 0x124f8 0x2a4 0x13880 0x245 0x14c08 0x1f4 0x15f90 0x1ae>;
+		phandle = <0x16>;
+	};
+
+	regulator-tsp-dvdd {
+		compatible = "regulator-fixed";
+		regulator-name = "tsp_dvdd";
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-max-microvolt = <0x1b7740>;
+		gpio = <0x55 0x04 0x00>;
+		enable-active-high;
+		phandle = <0x4b>;
+	};
+
+	regulator-tsp-avdd {
+		compatible = "regulator-fixed";
+		regulator-name = "tsp_avdd";
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-max-microvolt = <0x325aa0>;
+		gpio = <0x55 0x06 0x00>;
+		enable-active-high;
+		phandle = <0x4c>;
+	};
+
+	regulator-cam-avdd {
+		compatible = "regulator-fixed";
+		regulator-name = "VDD_CAM_A2P8";
+		regulator-min-microvolt = <0x2ab980>;
+		regulator-max-microvolt = <0x2ab980>;
+		gpio = <0x43 0x04 0x00>;
+		enable-active-high;
+		phandle = <0x5c>;
+	};
+
+	regulator-vtcam-avdd {
+		compatible = "regulator-fixed";
+		regulator-name = "VDD_VTCAM_A2P8";
+		regulator-min-microvolt = <0x2ab980>;
+		regulator-max-microvolt = <0x2ab980>;
+		gpio = <0x43 0x03 0x00>;
+		enable-active-high;
+		phandle = <0x66>;
+	};
+
+	regulator-wlan {
+		compatible = "regulator-fixed";
+		regulator-name = "cnss_dcdc_en";
+		gpio = <0x20 0x06 0x00>;
+		enable-active-high;
+		startup-delay-us = <0xfa0>;
+		regulator-boot-on;
+		regulator-always-on;
+	};
+
+	pwrseq-wlan {
+		compatible = "mmc-pwrseq-simple";
+		reset-gpios = <0x58 0x06 0x01>;
+		post-power-on-delay-ms = <0x0a>;
+		phandle = <0x35>;
+	};
+
+	regulator-fixed-mmc2 {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_fixed_mmc2";
+		regulator-min-microvolt = <0x2ab980>;
+		regulator-max-microvolt = <0x2ab980>;
+		gpio = <0x84 0x00 0x00>;
+		enable-active-high;
+		phandle = <0x3d>;
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		label = "GPIO Keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x85 0x86 0x87 0x88 0x89>;
+
+		key-power {
+			label = "Power Key";
+			gpios = <0x20 0x00 0x01>;
+			linux,code = <0x74>;
+			wakeup-source;
+		};
+
+		key-voldown {
+			label = "Volume Down Key";
+			gpios = <0x36 0x01 0x01>;
+			linux,code = <0x72>;
+		};
+
+		key-volup {
+			label = "Volume Up Key";
+			gpios = <0x36 0x00 0x01>;
+			linux,code = <0x73>;
+		};
+
+		key-home {
+			label = "Home Key";
+			gpios = <0x67 0x07 0x01>;
+			linux,code = <0xac>;
+			wakeup-source;
+		};
+
+		hall-cover {
+			label = "Hall Sensor";
+			gpios = <0x67 0x03 0x01>;
+			linux,input-type = <0x05>;
+			linux,code = <0x00>;
+			wakeup-source;
+		};
+	};
+
+	gps {
+		compatible = "rfkill-gpio";
+		label = "bcm4752";
+		radio-type = "gps";
+		shutdown-gpios = <0x8a 0x02 0x00>;
+		default-blocked;
+	};
+
+	opp-table-cpucl0 {
+		compatible = "operating-points-v2";
+		opp-shared;
+		phandle = <0x0d>;
+
+		opp-1248000000 {
+			opp-hz = <0x00 0x4a62f800>;
+			opp-microvolt = <0xda336 0xda336 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-1144000000 {
+			opp-hz = <0x00 0x44300e00>;
+			opp-microvolt = <0xcf850 0xcf850 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-902200000 {
+			opp-hz = <0x00 0x35c67ac0>;
+			opp-microvolt = <0xba284 0xba284 0xda336>;
+			clock-latency-ns = <0x222e0>;
+			opp-suspend;
+		};
+
+		opp-838500000 {
+			opp-hz = <0x00 0x31fa7ea0>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-756600000 {
+			opp-hz = <0x00 0x2d18ccc0>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-676000000 {
+			opp-hz = <0x00 0x284af100>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+	};
+
+	opp-table-cpucl1 {
+		compatible = "operating-points-v2";
+		opp-shared;
+		phandle = <0x0f>;
+
+		opp-1248000000 {
+			opp-hz = <0x00 0x4a62f800>;
+			opp-microvolt = <0xda336 0xda336 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-1144000000 {
+			opp-hz = <0x00 0x44300e00>;
+			opp-microvolt = <0xcf850 0xcf850 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-902200000 {
+			opp-hz = <0x00 0x35c67ac0>;
+			opp-microvolt = <0xba284 0xba284 0xda336>;
+			clock-latency-ns = <0x222e0>;
+			opp-suspend;
+		};
+
+		opp-838500000 {
+			opp-hz = <0x00 0x31fa7ea0>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-756600000 {
+			opp-hz = <0x00 0x2d18ccc0>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+
+		opp-676000000 {
+			opp-hz = <0x00 0x284af100>;
+			opp-microvolt = <0xb40dc 0xb40dc 0xda336>;
+			clock-latency-ns = <0x222e0>;
+		};
+	};
+
+	sound-test {
+		status = "disabled";
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "gtaxl-soc-chain-test";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,bitclock-master = <0x8b>;
+		simple-audio-card,frame-master = <0x8b>;
+
+		simple-audio-card,cpu {
+			sound-dai = <0x8c 0x00>;
+			phandle = <0x8b>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <0x8d 0x00>;
+		};
+	};
+
+	sound {
+		status = "okay";
+		compatible = "samsung,gtaxl-rt5659";
+		model = "gtaxlwifi";
+		i2s-controller = <0x8c>;
+		audio-mixer = <0x8d>;
+		audio-codec = <0x8e>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x8f>;
+		headset-det-gpios = <0x20 0x05 0x01>;
+		io-channels = <0x83 0x02>;
+		io-channel-names = "ear-adc";
+		audio-routing = "SPK\0SPOL\0SPK\0SPOR\0HP\0HPOL\0HP\0HPOR\0RCV\0MONOOUT\0IN1P\0Headset Mic\0IN1P\0MICBIAS1\0IN3P\0MICBIAS2\0IN3P\0Main Mic\0IN3N\0Main Mic";
+	};
+
+	regulator-lcd-buck {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_lcd_buck";
+		regulator-boot-on;
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		gpio = <0x58 0x04 0x00>;
+		enable-active-high;
+		regulator-enable-ramp-delay = <0x3a98>;
+		pinctrl-names = "default";
+		pinctrl-0 = <0x90>;
+		phandle = <0x7b>;
+	};
+
+	regulator-wacom {
+		compatible = "regulator-fixed";
+		regulator-name = "wacom_3.3v";
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-max-microvolt = <0x325aa0>;
+		gpio = <0x55 0x01 0x00>;
+		enable-active-high;
+		regulator-boot-on;
+		phandle = <0x70>;
+	};
+};

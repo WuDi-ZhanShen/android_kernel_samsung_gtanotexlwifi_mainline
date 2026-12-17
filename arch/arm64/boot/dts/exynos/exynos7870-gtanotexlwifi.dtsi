@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0
+/* SM-P580, gtanotexlwifikx rev02. Inherit the corresponding T580 display. */
+/ {
+	compatible = "samsung,gtanotexlwifi", "samsung,exynos7870";
+	model_info-chip = <0x1ebe>;
+	model_info-hw_rev = <2>;
+	model_info-hw_rev_end = <0xff>;
+
+	/* Keep the gap below bank 2: the secure world owns it. */
+	memory@80000000 {
+		reg = <0 0x80000000 0x80000000>;
+	};
+
+	reserved-memory {
+		/* Keep both fixed MFC firmware areas out of the page allocator. */
+		mfc-nfw@ae600000 {
+			reg = <0 0xae600000 0x200000>;
+			no-map;
+		};
+
+		mfc-fw@ae800000 {
+			reg = <0 0xae800000 0x200000>;
+			no-map;
+		};
+	};
+
+	wacom_vdd: regulator-wacom {
+		compatible = "regulator-fixed";
+		regulator-name = "wacom_3.3v";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpd1 1 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+	};
+};
+
+/* S-BOOT reserves more than the visible scanout. */
+&fb_mem {
+	reg = <0 0x67000000 0xa00000>;
+};
+
+&hsi2c4 {
+	clock-frequency = <400000>;
+	status = "okay";
+
+	digitizer@56 {
+		compatible = "wacom,w9019-gtanote";
+		reg = <0x56>;
+		interrupt-parent = <&gpd4>;
+		interrupts = <6 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&epen_irq &epen_pdct &epen_sense>;
+
+		vdd-supply = <&wacom_vdd>;
+		flash-mode-gpios = <&gpc3 2 GPIO_ACTIVE_HIGH>;
+		pen-detect-gpios = <&gpd4 5 GPIO_ACTIVE_LOW>;
+		pen-insert-gpios = <&gpa2 5 GPIO_ACTIVE_HIGH>;
+
+		/* Raw maxima plus one, before inversion and swapping. */
+		touchscreen-size-x = <21659>;
+		touchscreen-size-y = <13537>;
+		touchscreen-max-pressure = <2047>;
+		touchscreen-inverted-x;
+		touchscreen-swapped-x-y;
+	};
+};
+
+&pinctrl_alive {
+	epen_sense: epen-sense-pins {
+		samsung,pins = "gpa2-5";
+		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+	};
+};
+
+&pinctrl_top {
+	epen_irq: epen-irq-pins {
+		samsung,pins = "gpd4-6";
+		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+	};
+
+	epen_pdct: epen-pdct-pins {
+		samsung,pins = "gpd4-5";
+		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+	};
+};
+
+/* Samsung reports inclusive maxima 1199/1919. Linux takes the counts. */
+&{/soc@0/i2c@13840000/touchscreen@49} {
+	touchscreen-size-x = <1200>;
+	touchscreen-size-y = <1920>;
+};

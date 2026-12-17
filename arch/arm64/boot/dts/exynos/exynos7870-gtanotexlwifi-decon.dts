@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0
+#include "exynos7870-gtaxlwifi-decon.dts"
+#include "exynos7870-gtanotexlwifi.dtsi"
+
+/ {
+	model = "Samsung Galaxy Tab A 10.1 (2016) with S Pen (SM-P580, DECON)";
+};
+
+/* Rev02 BOE 827900. 26 MHz * 307 / (4 * 2) per DSI lane. */
+&dsi {
+	samsung,burst-clock-frequency = <997750000>;
+
+	panel@0 {
+		compatible = "boe,hx8279d-gtanote", "himax,hx8279";
+	};
+};
+
+/*
+ * The P580 reserves 10 MiB, not just the visible 1200x1920 scanout.
+ * The IOMMU core needs identical bounds to create a direct mapping.
+ */
+&fb_mem {
+	iommu-addresses = <&decon 0x67000000 0xa00000>;
+};
