@@ -1,0 +1,147 @@
+--- a/s5p_mfc_common.h
++++ b/s5p_mfc_common.h
+@@ -687,6 +687,13 @@
+ 	unsigned int hdr_len;
+ 	struct s5p_mfc_priv_buf hdr_buf;
+ 	bool reparse;
++	/* V10: standalone PPS behind the SPS at early STREAMOFF. */
++	u8 early_pps[512];
++	unsigned int early_pps_len;
++	bool restore_pps;
++	struct s5p_mfc_priv_buf resume_cpb;
++	struct s5p_mfc_buf *resume_src;
++	unsigned int resume_bytes;
+ 
+ 	struct s5p_mfc_priv_buf bank1;
+ 	struct s5p_mfc_priv_buf bank2;
+--- a/s5p_mfc_dec.c
++++ b/s5p_mfc_dec.c
+@@ -281,6 +281,11 @@
+ {
+ 	if (ctx->hdr_buf.virt)
+ 		s5p_mfc_release_generic_buf(ctx->dev, &ctx->hdr_buf);
++	if (ctx->resume_cpb.virt)
++		s5p_mfc_release_generic_buf(ctx->dev, &ctx->resume_cpb);
++	ctx->early_pps_len = 0;
++	ctx->restore_pps = false;
++	ctx->resume_src = NULL;
+ 	kfree(ctx->hdr);
+ 	ctx->hdr = NULL;
+ 	ctx->hdr_len = 0;
+@@ -1371,6 +1376,17 @@
+ 			spin_lock_irqsave(&dev->irqlock, flags);
+ 		}
+ 	} else if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
++		/* INIT_BUFFERS must not complete the next generation's IDR
++		 * in place of the SPS being returned here. A separate PPS
++		 * queued behind the SPS has not reached the hardware yet.
++		 */
++		ctx->resume_src = NULL;
++		if (ctx->state == MFCINST_HEAD_PARSED && !ctx->reparse &&
++		    ctx->codec_mode == S5P_MFC_CODEC_H264_DEC &&
++		    dev->variant->v10x_quirks) {
++			ctx->head_processed = 0;
++			ctx->restore_pps = ctx->early_pps_len != 0;
++		}
+ 		s5p_mfc_cleanup_queue(&ctx->src_queue, &ctx->vq_src);
+ 		INIT_LIST_HEAD(&ctx->src_queue);
+ 		ctx->src_queue_cnt = 0;
+@@ -1399,6 +1415,73 @@
+ 	return 0;
+ }
+ 
++/* QBUF process context only. Never rewrite the client's DMABUF. */
++static void mfc_v10_early_pps(struct s5p_mfc_ctx *ctx, struct vb2_buffer *vb,
++			     struct s5p_mfc_buf *src)
++{
++	unsigned int n = vb2_get_plane_payload(vb, 0), i, type;
++	struct s5p_mfc_priv_buf *cpb = &ctx->resume_cpb;
++	size_t size = ALIGN(ctx->dec_src_buf_size, 512);
++	u8 *data;
++
++	if (ctx->resume_src == src)
++		ctx->resume_src = NULL;
++	if (ctx->codec_mode != S5P_MFC_CODEC_H264_DEC ||
++	    !ctx->dev->variant->v10x_quirks ||
++	    (ctx->state != MFCINST_HEAD_PARSED && ctx->state != MFCINST_GOT_INST) ||
++	    n < 4 || n > vb2_plane_size(vb, 0) || vb->planes[0].data_offset ||
++	    (!ctx->restore_pps && n > sizeof(ctx->early_pps)))
++		return;
++	data = vb2_plane_vaddr(vb, 0);
++	if (!data)
++		return;
++	for (i = 0; i + 3 < n && i < 65536; i++) {
++		if (data[i] || data[i + 1] || data[i + 2] != 1)
++			continue;
++		type = data[i + 3] & 31;
++		if (type == 7 && ctx->restore_pps) {
++			ctx->restore_pps = false;
++			ctx->early_pps_len = 0;
++			return;
++		}
++		if (type == 8) {
++			ctx->restore_pps = false;
++			if (n <= sizeof(ctx->early_pps) && (i == 0 ||
++			    (i == 1 && !data[0])) && n > i + 4) {
++				unsigned int j;
++
++				for (j = i + 4; j + 2 < n; j++)
++					if (!data[j] && !data[j + 1] && data[j + 2] == 1)
++						return;
++				memcpy(ctx->early_pps, data, n);
++				ctx->early_pps_len = n;
++			}
++			return;
++		}
++		if (type != 5 && type != 1)
++			continue;
++		if (!ctx->restore_pps)
++			return;
++		ctx->restore_pps = false;
++		if (type != 5 || !ctx->early_pps_len || size <= 512 ||
++		    n > size - 512 || ctx->early_pps_len > size - 512 - n)
++			return;
++		if (!cpb->virt) {
++			cpb->size = size;
++			if (s5p_mfc_alloc_generic_buf(ctx->dev, BANK_L_CTX, cpb))
++				return;
++		}
++		if (cpb->size != size)
++			return;
++		memcpy(cpb->virt, ctx->early_pps, ctx->early_pps_len);
++		memcpy(cpb->virt + ctx->early_pps_len, data, n);
++		ctx->resume_bytes = n + ctx->early_pps_len;
++		memset(cpb->virt + ctx->resume_bytes, 0, 512);
++		ctx->resume_src = src;
++		return;
++	}
++}
++
+ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
+ {
+ 	struct vb2_queue *vq = vb->vb2_queue;
+@@ -1421,6 +1504,7 @@
+ 			}
+ 		}
+ 		mfc_buf = &ctx->src_bufs[vb->index];
++		mfc_v10_early_pps(ctx, vb, mfc_buf);
+ 		mfc_buf->flags &= ~MFC_BUF_FLAG_USED;
+ 		spin_lock_irqsave(&dev->irqlock, flags);
+ 		list_add_tail(&mfc_buf->list, &ctx->src_queue);
+--- a/s5p_mfc_opr_v6.c
++++ b/s5p_mfc_opr_v6.c
+@@ -2036,8 +2036,12 @@
+ 	/* Get the next source buffer */
+ 	temp_vb = list_entry(ctx->src_queue.next, struct s5p_mfc_buf, list);
+ 	temp_vb->flags |= MFC_BUF_FLAG_USED;
+-	s5p_mfc_set_dec_stream_buffer_v6(ctx,
+-		vb2_dma_contig_plane_dma_addr(&temp_vb->b->vb2_buf, 0),
++	if (ctx->resume_src == temp_vb)
++		s5p_mfc_set_dec_stream_buffer_v6(ctx, ctx->resume_cpb.dma,
++						0, ctx->resume_bytes);
++	else
++		s5p_mfc_set_dec_stream_buffer_v6(ctx,
++			vb2_dma_contig_plane_dma_addr(&temp_vb->b->vb2_buf, 0),
+ 			ctx->consumed_stream,
+ 			temp_vb->b->vb2_buf.planes[0].bytesused);
+ 
