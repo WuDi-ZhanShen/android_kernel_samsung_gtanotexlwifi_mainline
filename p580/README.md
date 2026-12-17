@@ -32,3 +32,7 @@ p580/modules contains the separate P580 battery monitor source. Board firmware i
 The Android development device has working S Pen and touch and has completed a signed BOOT update from an exFAT microSD card with the dedicated REC12. This does not certify every hardware feature. CPU/GPU limits and disabled deep idle are present in the tested board configuration. Hardware key backlight remains unavailable. File-based encryption is disabled in the Android adaptation and nonsecure KeyMint/Gatekeeper are used. These Android integration limitations should be addressed or clearly disclosed before a daily-use release.
 
 This source publication is a development snapshot. Full-ROM packaging, a portable production ramdisk and a public Recovery image still need release validation.
+
+## Build validation
+
+On December 17, 2026 the source snapshot was independently built in Ubuntu with clang 18.1.3. Image, the rev02 DTB, in-tree modules and the external battery module completed. This confirms source buildability. The independently built Image still requires device validation. The default configuration has CONFIG_SERIAL_SAMSUNG_CONSOLE disabled. An empty restart command is handled as normal reboot, matching the NULL-command behavior.
